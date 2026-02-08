@@ -4,10 +4,32 @@ import "./App.css"
 import { useState } from "react";
 
 function App() {
-  const [depth,setDepth] =useState<string>("brief");
+  const [loading, setLoading]=useState<boolean>(false);
+  const [depth,setDepth] = useState<string>("brief");
+  // const [summary,setSummary] = useState<string>("");
 
+  // gemini api integration
   const handleSummarise = async () => {
-    // gemini api integration
+    setLoading(true); // setSummary("");
+
+    try {
+      let [tab] = await chrome.tabs.query({ active:true, currentWindow:true });
+      if(!tab.id) { return; }
+
+      const data = await chrome.scripting.executeScript({
+        target: {tabId:tab.id},
+        func: () => document.body.innerText,
+      });
+      // console.log("Data fetched:",data);
+      // alert("Data fetched!");
+
+      const response=data[0].result;
+      setLoading(false);
+    }
+    catch(err) {
+      alert(err);
+      console.log(err);
+    }
   }
 
   return (
@@ -20,7 +42,9 @@ function App() {
           <option value="bullet-points">Bullet Points</option>
         </select>
 
-        <button onClick={handleSummarise}>Summarize</button>
+        <button onClick={handleSummarise}>
+          {loading?"Summarizing...":"Summarize"} 
+        </button>
         <button>Copy</button>
       </div>
     </div>
