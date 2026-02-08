@@ -39,6 +39,11 @@ function App() {
     }
   }
 
+  const handleCopy = async() => {
+    await navigator.clipboard.writeText(summary);
+    alert("Copied to clipboard!");
+  }
+  
   return (
     <div>
       <h2>AI Summariser</h2>
@@ -52,7 +57,7 @@ function App() {
         <button onClick={handleSummarise}>
           {loading?"Summarizing...":"Summarize"} 
         </button>
-        <button>Copy</button>
+        <button onClick={handleCopy}>Copy</button>
       </div>
         <div className="mt-4 p-3 border rounded-md h-48 overflow-y-auto text-sm whitespace-pre-wrap bg-gray-50 text-black">
           {summary || "Your summary will appear here..."}
