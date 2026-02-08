@@ -1,10 +1,11 @@
 /// <reference types="chrome"/>
 
+import "./App.css"
 import { useState } from "react";
 
 function App() {
   const [depth,setDepth] =useState<string>("brief");
-  
+
   const handleSummarise = async () => {
     // gemini api integration
   }
